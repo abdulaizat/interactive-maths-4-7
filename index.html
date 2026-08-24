@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Maths 4–7 — nine little worlds where the numbers live</title>
+<meta name="description" content="A bilingual (English / Bahasa Melayu) Android maths app for ages 4 to 7. Nine worlds, every unit with Study, Exercise and a Game. Works fully offline. No ads, no tracking, no child data.">
+<meta property="og:title" content="Interactive Maths 4–7">
+<meta property="og:description" content="Nine little worlds where the numbers live. Bilingual, offline, ad-free maths for ages 4–7.">
+<meta name="theme-color" content="#151F46">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lexend:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ══ shared motif sprites ══ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="m-fern" viewBox="0 0 48 48"><path d="M24 44V10" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><g fill="currentColor"><ellipse cx="15" cy="18" rx="7" ry="3.4" transform="rotate(-28 15 18)"/><ellipse cx="33" cy="18" rx="7" ry="3.4" transform="rotate(28 33 18)"/><ellipse cx="14" cy="27" rx="8" ry="3.6" transform="rotate(-24 14 27)"/><ellipse cx="34" cy="27" rx="8" ry="3.6" transform="rotate(24 34 27)"/><ellipse cx="16" cy="36" rx="6.5" ry="3.2" transform="rotate(-20 16 36)"/><ellipse cx="32" cy="36" rx="6.5" ry="3.2" transform="rotate(20 32 36)"/><circle cx="24" cy="8" r="4"/></g></symbol>
+    <symbol id="m-gear" viewBox="0 0 48 48"><g fill="currentColor"><path d="M24 4l3.2 4.6 5.4-1.6 1 5.6 5.6 1-1.6 5.4L42 24l-4.4 3.2 1.6 5.4-5.6 1-1 5.6-5.4-1.6L24 44l-3.2-4.4-5.4 1.6-1-5.6-5.6-1 1.6-5.4L6 24l4.4-3.2-1.6-5.4 5.6-1 1-5.6 5.4 1.6z"/></g><circle cx="24" cy="24" r="7.5" fill="var(--sheet)"/></symbol>
+    <symbol id="m-lapis" viewBox="0 0 48 48"><g fill="currentColor"><rect x="8" y="10" width="32" height="6" rx="2"/><rect x="8" y="28" width="32" height="6" rx="2"/></g><g fill="currentColor" opacity=".45"><rect x="8" y="19" width="32" height="6" rx="2"/><rect x="8" y="37" width="32" height="6" rx="2"/></g></symbol>
+    <symbol id="m-awning" viewBox="0 0 48 48"><path d="M4 20c0-7 9-12 20-12s20 5 20 12z" fill="currentColor"/><path d="M4 20h40l-4 6H8z" fill="currentColor" opacity=".5"/><circle cx="24" cy="35" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 31v8M21 34h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="m-sunmoon" viewBox="0 0 48 48"><path d="M6 34a18 18 0 0136 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="30" r="5.5" fill="currentColor"/><path d="M39 24a6.5 6.5 0 11-7-6.4 5 5 0 007 6.4z" fill="currentColor"/><path d="M6 40h36" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/></symbol>
+    <symbol id="m-bamboo" viewBox="0 0 48 48"><rect x="5" y="18" width="38" height="13" rx="3" fill="currentColor"/><g stroke="var(--sheet)" stroke-width="2.6" stroke-linecap="round"><path d="M13 18v7M21 18v9M29 18v7M37 18v9"/></g></symbol>
+    <symbol id="m-wau" viewBox="0 0 48 48"><path d="M24 4l11 12-11 10L13 16z" fill="currentColor"/><path d="M24 26l8 7-8 11-8-11z" fill="currentColor" opacity=".55"/><path d="M24 4v40" stroke="var(--sheet)" stroke-width="2" opacity=".7"/></symbol>
+    <symbol id="m-tally" viewBox="0 0 48 48"><g fill="currentColor"><rect x="7" y="26" width="8" height="16" rx="2.5"/><rect x="20" y="16" width="8" height="26" rx="2.5"/></g><g fill="currentColor" opacity=".5"><rect x="33" y="22" width="8" height="20" rx="2.5"/></g></symbol>
+    <symbol id="m-paw" viewBox="0 0 48 48"><g fill="currentColor"><ellipse cx="14" cy="19" rx="4.6" ry="6"/><ellipse cx="24" cy="14" rx="4.8" ry="6.4"/><ellipse cx="34" cy="19" rx="4.6" ry="6"/><ellipse cx="41" cy="28" rx="4" ry="5"/><path d="M24 24c7 0 12 5.4 12 10.6C36 39.6 31 42 24 42s-12-2.4-12-7.4C12 29.4 17 24 24 24z"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-en="Skip to content" data-ms="Terus ke kandungan">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__in">
+    <a class="brand" href="#top" aria-label="Interactive Maths 4–7, home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><use href="#m-wau"></use></svg>
+      </span>
+      <span class="brand__txt">
+        <b data-en="Interactive Maths" data-ms="Matematik Interaktif">Interactive Maths</b>
+        <i>4–7</i>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#worlds" data-en="Worlds" data-ms="Dunia">Worlds</a>
+      <a href="#modes" data-en="How it works" data-ms="Cara ia berfungsi">How it works</a>
+      <a href="#ages" data-en="Ages 4–7" data-ms="Umur 4–7">Ages 4–7</a>
+      <a href="#parents" data-en="For parents" data-ms="Untuk ibu bapa">For parents</a>
+      <a href="#plans" data-en="Plans" data-ms="Pelan">Plans</a>
+    </nav>
+    <div class="nav__act">
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-setlang="en" class="is-on">EN</button>
+        <button type="button" data-setlang="ms">BM</button>
+      </div>
+      <a class="btn btn--sm" href="#get" data-en="Get the app" data-ms="Dapatkan apl">Get the app</a>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero__sky" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <p class="eyebrow rv" style="--d:0ms">
+        <span class="dot"></span>
+        <span data-en="Android · Bahasa Melayu &amp; English" data-ms="Android · Bahasa Melayu &amp; Inggeris">Android · Bahasa Melayu &amp; English</span>
+      </p>
+      <h1 class="rv" style="--d:80ms">
+        <span class="ln" data-en="Nine little worlds" data-ms="Sembilan dunia kecil">Nine little worlds</span>
+        <span class="ln ln--ink" data-en="where the numbers" data-ms="tempat nombor">where the numbers</span>
+        <span class="ln"><em data-en="live" data-ms="tinggal">live</em><svg class="squiggle" viewBox="0 0 200 14" aria-hidden="true"><path d="M2 9c22-9 44 5 66-1s44-8 66 0 44 6 64-2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>
+      </h1>
+      <p class="lede rv" style="--d:160ms" data-en="A maths app for four-, five-, six- and seven-year-olds — built around the Malaysian Year 1 syllabus and the preschool years that lead into it. Every unit teaches, then practises, then plays. Every word is in both languages. Everything works with the aeroplane mode on."
+         data-ms="Apl matematik untuk anak empat, lima, enam dan tujuh tahun — dibina mengikut sukatan Tahun 1 Malaysia dan tahun prasekolah sebelumnya. Setiap unit mengajar, melatih, kemudian bermain. Setiap patah perkataan dalam dua bahasa. Semuanya berjalan walau dalam mod pesawat.">A maths app for four-, five-, six- and seven-year-olds — built around the Malaysian Year 1 syllabus and the preschool years that lead into it. Every unit teaches, then practises, then plays. Every word is in both languages. Everything works with the aeroplane mode on.</p>
+      <div class="hero__cta rv" style="--d:240ms">
+        <a class="btn btn--play" href="#get">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2l11.6 9.8L3.6 21.8a1.4 1.4 0 01-.6-1.2V3.4c0-.5.2-.9.6-1.2z" fill="currentColor"/><path d="M17.9 9.1l2.9 2c.8.5.8 1.3 0 1.8l-2.9 2-3.4-2.9z" fill="currentColor" opacity=".75"/></svg>
+          <span>
+            <small data-en="Coming soon on" data-ms="Akan hadir di">Coming soon on</small>
+            <b>Google Play</b>
+          </span>
+        </a>
+        <a class="btn btn--ghost" href="#worlds" data-en="Take the tour" data-ms="Lihat dunia">Take the tour</a>
+      </div>
+      <ul class="hero__trust rv" style="--d:320ms">
+        <li data-en="Fully offline" data-ms="Sepenuhnya luar talian">Fully offline</li>
+        <li data-en="No ads, ever" data-ms="Tiada iklan, selamanya">No ads, ever</li>
+        <li data-en="No child data collected" data-ms="Tiada data kanak-kanak dikumpul">No child data collected</li>
+      </ul>
+    </div>
+
+    <div class="hero__stage rv" style="--d:200ms" aria-hidden="true">
+      <span class="orbit orbit--1"><svg viewBox="0 0 48 48"><use href="#m-lapis"></use></svg></span>
+      <span class="orbit orbit--2"><svg viewBox="0 0 48 48"><use href="#m-sunmoon"></use></svg></span>
+      <span class="orbit orbit--3"><svg viewBox="0 0 48 48"><use href="#m-paw"></use></svg></span>
+      <div class="phone">
+        <div class="phone__screen">
+          <div class="scr__top">
+            <span class="scr__world"><svg viewBox="0 0 48 48"><use href="#m-fern"></use></svg></span>
+            <span class="scr__title" data-en="Number Jungle" data-ms="Rimba Nombor">Number Jungle</span>
+            <span class="scr__pill" data-en="Study" data-ms="Belajar">Study</span>
+          </div>
+          <p class="scr__ask" data-en="How many leaves?" data-ms="Berapa banyak daun?">How many leaves?</p>
+          <div class="frame" id="tenframe"></div>
+          <div class="scr__opts">
+            <button class="opt" type="button">6</button>
+            <button class="opt opt--right" type="button">7</button>
+            <button class="opt" type="button">9</button>
+          </div>
+          <div class="scr__foot">
+            <span class="scr__guide">Madu</span>
+            <span class="scr__bar"><i></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="sticker">
+        <svg viewBox="0 0 48 48"><use href="#m-tally"></use></svg>
+        <b data-en="Well counted!" data-ms="Kiraan tepat!">Well counted!</b>
+      </div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__row">
+      <span>Rimba Nombor</span><i>✦</i><span>Bengkel Operasi</span><i>✦</i><span>Kedai Roti Pecahan</span><i>✦</i><span>Pasar Ringgit</span><i>✦</i><span>Stesen Masa</span><i>✦</i><span>Makmal Ukuran</span><i>✦</i><span>Bandar Bentuk</span><i>✦</i><span>Safari Data</span><i>✦</i><span>Santuari Haiwan</span><i>✦</i>
+      <span>Rimba Nombor</span><i>✦</i><span>Bengkel Operasi</span><i>✦</i><span>Kedai Roti Pecahan</span><i>✦</i><span>Pasar Ringgit</span><i>✦</i><span>Stesen Masa</span><i>✦</i><span>Makmal Ukuran</span><i>✦</i><span>Bandar Bentuk</span><i>✦</i><span>Safari Data</span><i>✦</i><span>Santuari Haiwan</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORLDS ══ -->
+<section class="sec sec--worlds" id="worlds">
+  <div class="wrap">
+    <header class="sechead rv">
+      <p class="kicker" data-en="The map" data-ms="Peta">The map</p>
+      <h2 data-en="Every world is a place" data-ms="Setiap dunia ialah sebuah tempat">Every world is a place</h2>
+      <p class="sub" data-en="Not eight identical green circles. Each world has its own colour, its own emblem and its own cast — a mousedeer in the jungle, a kettle in the bakery, a paper train at the station."
+         data-ms="Bukan lapan bulatan hijau yang serupa. Setiap dunia punya warna, lambang dan wataknya sendiri — sang kancil di rimba, cerek di kedai roti, keretapi kertas di stesen.">Not eight identical green circles. Each world has its own colour, its own emblem and its own cast — a mousedeer in the jungle, a kettle in the bakery, a paper train at the station.</p>
+    </header>
+
+    <div class="worlds">
+      <article class="wcard rv" style="--p:#2E7D4F;--deep:#1B5432;--sheet:#ECF8D6;--d:0ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-fern"></use></svg></span>
+        <h3 data-en="Number Jungle" data-ms="Rimba Nombor">Number Jungle</h3>
+        <p data-en="Counting, number names, more and fewer. Sang Kancil keeps losing count of the leaves." data-ms="Mengira, nama nombor, lebih dan kurang. Sang Kancil selalu tersalah kira daun.">Counting, number names, more and fewer. Sang Kancil keeps losing count of the leaves.</p>
+        <span class="wcard__cast">Sang Kancil · Enggang · Tupai</span>
+      </article>
+      <article class="wcard rv" style="--p:#B0552E;--deep:#7A3718;--sheet:#F6D5BE;--d:60ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-gear"></use></svg></span>
+        <h3 data-en="Operation Workshop" data-ms="Bengkel Operasi">Operation Workshop</h3>
+        <p data-en="Adding and taking away, built as one repeated step you can watch turn." data-ms="Tambah dan tolak, dibina sebagai satu langkah berulang yang boleh dilihat berputar.">Adding and taking away, built as one repeated step you can watch turn.</p>
+        <span class="wcard__cast">The gearbox · Cik Kucing</span>
+      </article>
+      <article class="wcard rv" style="--p:#D8608C;--deep:#8E3559;--sheet:#FCE1EC;--d:120ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-lapis"></use></svg></span>
+        <h3 data-en="Fraction Bakery" data-ms="Kedai Roti Pecahan">Fraction Bakery</h3>
+        <p data-en="Halves and quarters, sliced off a tray of kuih lapis until the layers come out fair." data-ms="Setengah dan suku, dipotong dari dulang kuih lapis sehingga lapisannya sama rata.">Halves and quarters, sliced off a tray of kuih lapis until the layers come out fair.</p>
+        <span class="wcard__cast" data-en="The onde twins · the kettle" data-ms="Si kembar onde · cerek">The onde twins · the kettle</span>
+      </article>
+      <article class="wcard rv" style="--p:#B87514;--deep:#7A4A08;--sheet:#FBEBCF;--d:180ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-awning"></use></svg></span>
+        <h3 data-en="Ringgit Market" data-ms="Pasar Ringgit">Ringgit Market</h3>
+        <p data-en="Real coins and notes. Sen counted up to a ringgit under a pasar awning." data-ms="Duit syiling dan wang kertas sebenar. Sen dikira sehingga cukup seringgit di bawah bumbung pasar.">Real coins and notes. Sen counted up to a ringgit under a pasar awning.</p>
+        <span class="wcard__cast">Ayamas · Pak Tenuk · tabung</span>
+      </article>
+      <article class="wcard rv" style="--p:#3B4C9E;--deep:#26326B;--sheet:#DCE2F7;--d:240ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-sunmoon"></use></svg></span>
+        <h3 data-en="Time Station" data-ms="Stesen Masa">Time Station</h3>
+        <p data-en="Morning, noon, night; o'clock and half past, on a clock face a child can turn." data-ms="Pagi, tengah hari, malam; pukul tepat dan setengah jam, pada muka jam yang boleh dipusing.">Morning, noon, night; o'clock and half past, on a clock face a child can turn.</p>
+        <span class="wcard__cast">Keretapi Kertas · Sang Kura</span>
+      </article>
+      <article class="wcard rv" style="--p:#1F7A6B;--deep:#145247;--sheet:#B7E6E3;--d:300ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-bamboo"></use></svg></span>
+        <h3 data-en="Measurement Lab" data-ms="Makmal Ukuran">Measurement Lab</h3>
+        <p data-en="Longer, shorter, heavier, fuller — measured against a notched bamboo rule." data-ms="Lebih panjang, pendek, berat, penuh — diukur dengan pembaris buluh bertakuk.">Longer, shorter, heavier, fuller — measured against a notched bamboo rule.</p>
+        <span class="wcard__cast">Gajah · Cik Semut · the beaker</span>
+      </article>
+      <article class="wcard rv" style="--p:#151F46;--deep:#151F46;--sheet:#C2CBEA;--d:360ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-wau"></use></svg></span>
+        <h3 data-en="Shape City" data-ms="Bandar Bentuk">Shape City</h3>
+        <p data-en="Squares, circles, patterns and symmetry — learnt off the geometry of a wau kite." data-ms="Segi empat, bulatan, corak dan simetri — dipelajari daripada geometri wau.">Squares, circles, patterns and symmetry — learnt off the geometry of a wau kite.</p>
+        <span class="wcard__cast">Robo Wau · Cicak</span>
+      </article>
+      <article class="wcard rv" style="--p:#6B2D5C;--deep:#43183A;--sheet:#EED4E7;--d:420ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-tally"></use></svg></span>
+        <h3 data-en="Data Safari" data-ms="Safari Data">Data Safari</h3>
+        <p data-en="Sorting, tallying and the very first bar chart a child ever draws." data-ms="Mengasing, mengundi dan carta palang pertama yang seorang kanak-kanak lukis.">Sorting, tallying and the very first bar chart a child ever draws.</p>
+        <span class="wcard__cast" data-en="Burung Timah · the signal lamp" data-ms="Burung Timah · lampu isyarat">Burung Timah · the signal lamp</span>
+      </article>
+      <article class="wcard rv" style="--p:#6E4327;--deep:#472914;--sheet:#EFDCC6;--d:480ms">
+        <span class="wcard__em"><svg viewBox="0 0 48 48"><use href="#m-paw"></use></svg></span>
+        <h3 data-en="Animal Sanctuary" data-ms="Santuari Haiwan">Animal Sanctuary</h3>
+        <p data-en="Every skill again, but as a job: settle each new family in fairly. Madu lives here." data-ms="Semua kemahiran sekali lagi, tetapi sebagai tugas: tempatkan setiap keluarga baharu dengan adil. Di sinilah Madu tinggal.">Every skill again, but as a job: settle each new family in fairly. Madu lives here.</p>
+        <span class="wcard__cast">Madu</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MODES ══ -->
+<section class="sec sec--modes" id="modes">
+  <div class="wrap">
+    <header class="sechead sechead--light rv">
+      <p class="kicker" data-en="The shape of a unit" data-ms="Bentuk satu unit">The shape of a unit</p>
+      <h2 data-en="Teach it. Practise it. Play it." data-ms="Ajar. Latih. Main.">Teach it. Practise it. Play it.</h2>
+      <p class="sub" data-en="Not one of these three is optional. A child who has only played a game has not learnt the idea; a child who has only drilled has not enjoyed it."
+         data-ms="Tiada satu pun daripada tiga ini boleh ditinggalkan. Anak yang hanya bermain belum memahami ideanya; anak yang hanya berlatih tidak menikmatinya.">Not one of these three is optional. A child who has only played a game has not learnt the idea; a child who has only drilled has not enjoyed it.</p>
+    </header>
+    <ol class="modes">
+      <li class="mode rv" style="--d:0ms">
+        <span class="mode__n">01</span>
+        <h3 data-en="Study" data-ms="Belajar">Study</h3>
+        <p data-en="A guide walks the idea through, out loud, in the child's language. Nothing is marked. Nothing is timed. They can watch it again as many times as they like."
+           data-ms="Watak pemandu menerangkan ideanya, dengan suara, dalam bahasa anak. Tiada markah. Tiada masa. Boleh ditonton semula seberapa kerap yang dimahukan.">A guide walks the idea through, out loud, in the child's language. Nothing is marked. Nothing is timed. They can watch it again as many times as they like.</p>
+      </li>
+      <li class="mode rv" style="--d:100ms">
+        <span class="mode__n">02</span>
+        <h3 data-en="Exercise" data-ms="Latihan">Exercise</h3>
+        <p data-en="Tap, drag, order, build. Wrong answers are the interesting ones: each distractor encodes a real misconception, so the app can say what went wrong instead of just “try again”."
+           data-ms="Ketik, seret, susun, bina. Jawapan salah yang paling bermakna: setiap pilihan salah mewakili salah faham sebenar, jadi apl boleh terangkan puncanya, bukan sekadar “cuba lagi”.">Tap, drag, order, build. Wrong answers are the interesting ones: each distractor encodes a real misconception, so the app can say what went wrong instead of just "try again".</p>
+      </li>
+      <li class="mode rv" style="--d:200ms">
+        <span class="mode__n">03</span>
+        <h3 data-en="Game" data-ms="Permainan">Game</h3>
+        <p data-en="The same skill, now with something at stake — a market stall to run, a train to catch, an enclosure to settle. Stickers are earned in the world they came from."
+           data-ms="Kemahiran sama, kini ada yang dipertaruhkan — gerai pasar, keretapi yang perlu dikejar, reban yang perlu diatur. Pelekat diperoleh dari dunia asalnya.">The same skill, now with something at stake — a market stall to run, a train to catch, an enclosure to settle. Stickers are earned in the world they came from.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══ AGES ══ -->
+<section class="sec sec--ages" id="ages">
+  <div class="wrap">
+    <header class="sechead rv">
+      <p class="kicker" data-en="Four paths" data-ms="Empat laluan">Four paths</p>
+      <h2 data-en="A four-year-old is not a small seven-year-old" data-ms="Anak empat tahun bukan anak tujuh tahun yang kecil">A four-year-old is not a small seven-year-old</h2>
+      <p class="sub" data-en="The number range, the reading load, the size of a tap target and the length of a sitting all belong to the age path — not to the topic. Pick the age once; the whole app changes shape."
+         data-ms="Julat nombor, beban bacaan, saiz sasaran ketikan dan panjang satu sesi semuanya milik laluan umur — bukan topik. Pilih umur sekali; seluruh apl berubah bentuk.">The number range, the reading load, the size of a tap target and the length of a sitting all belong to the age path — not to the topic. Pick the age once; the whole app changes shape.</p>
+    </header>
+
+    <div class="ages rv">
+      <div class="ages__tabs" role="tablist" aria-label="Age paths">
+        <button role="tab" aria-selected="true" aria-controls="age-4" id="tab-4" class="is-on">4</button>
+        <button role="tab" aria-selected="false" aria-controls="age-5" id="tab-5">5</button>
+        <button role="tab" aria-selected="false" aria-controls="age-6" id="tab-6">6</button>
+        <button role="tab" aria-selected="false" aria-controls="age-7" id="tab-7">7</button>
+      </div>
+      <div class="ages__panels">
+        <div role="tabpanel" id="age-4" aria-labelledby="tab-4" class="agep is-on">
+          <h3 data-en="Age 4 · Getting to ten" data-ms="Umur 4 · Menuju sepuluh">Age 4 · Getting to ten</h3>
+          <p data-en="Counting objects one by one, matching a number to a quantity, sorting by one attribute. Big buttons, few words, a sitting that ends before attention does."
+             data-ms="Membilang objek satu persatu, memadan nombor dengan kuantiti, mengasing ikut satu ciri. Butang besar, sedikit perkataan, sesi yang tamat sebelum tumpuan habis.">Counting objects one by one, matching a number to a quantity, sorting by one attribute. Big buttons, few words, a sitting that ends before attention does.</p>
+          <ul><li data-en="Numbers 1–10" data-ms="Nombor 1–10">Numbers 1–10</li><li data-en="Spoken prompts" data-ms="Arahan bersuara">Spoken prompts</li><li data-en="~5 minute sittings" data-ms="Sesi ~5 minit">~5 minute sittings</li></ul>
+        </div>
+        <div role="tabpanel" id="age-5" aria-labelledby="tab-5" class="agep" hidden>
+          <h3 data-en="Age 5 · Numbers that hold still" data-ms="Umur 5 · Nombor yang kekal">Age 5 · Numbers that hold still</h3>
+          <p data-en="Counting on and back, first patterns, comparing two amounts and saying which is more — and why. Ten-frames arrive, and stay for good."
+             data-ms="Membilang menaik dan menurun, corak pertama, membanding dua kuantiti dan menyatakan yang mana lebih — serta sebabnya. Bingkai sepuluh mula digunakan, dan kekal.">Counting on and back, first patterns, comparing two amounts and saying which is more — and why. Ten-frames arrive, and stay for good.</p>
+          <ul><li data-en="Numbers 1–20" data-ms="Nombor 1–20">Numbers 1–20</li><li data-en="Ten-frames" data-ms="Bingkai sepuluh">Ten-frames</li><li data-en="First patterns" data-ms="Corak pertama">First patterns</li></ul>
+        </div>
+        <div role="tabpanel" id="age-6" aria-labelledby="tab-6" class="agep" hidden>
+          <h3 data-en="Age 6 · Ready for Year 1" data-ms="Umur 6 · Bersedia untuk Tahun 1">Age 6 · Ready for Year 1</h3>
+          <p data-en="Adding and taking away within twenty, coins to a ringgit, o'clock, halves. Backward-mapped from the Year 1 standards so the first school term is a second visit, not a first."
+             data-ms="Tambah dan tolak dalam lingkungan dua puluh, syiling hingga seringgit, pukul tepat, setengah. Dipetakan dari standard Tahun 1 supaya penggal pertama sekolah menjadi kunjungan kedua, bukan pertama.">Adding and taking away within twenty, coins to a ringgit, o'clock, halves. Backward-mapped from the Year 1 standards so the first school term is a second visit, not a first.</p>
+          <ul><li data-en="Add &amp; subtract to 20" data-ms="Tambah &amp; tolak hingga 20">Add &amp; subtract to 20</li><li data-en="Money &amp; time" data-ms="Wang &amp; masa">Money &amp; time</li><li data-en="Halves" data-ms="Setengah">Halves</li></ul>
+        </div>
+        <div role="tabpanel" id="age-7" aria-labelledby="tab-7" class="agep" hidden>
+          <h3 data-en="Age 7 · The whole Year 1 syllabus" data-ms="Umur 7 · Seluruh sukatan Tahun 1">Age 7 · The whole Year 1 syllabus</h3>
+          <p data-en="Whole numbers, basic operations, fractions, money, time, measurement, space and data management — every verified Malaysian Year 1 standard, each unit carrying its own reference."
+             data-ms="Nombor bulat, operasi asas, pecahan, wang, masa, ukuran, ruang dan pengurusan data — setiap standard Tahun 1 Malaysia yang disahkan, setiap unit membawa rujukannya sendiri.">Whole numbers, basic operations, fractions, money, time, measurement, space and data management — every verified Malaysian Year 1 standard, each unit carrying its own reference.</p>
+          <ul><li data-en="Numbers to 100" data-ms="Nombor hingga 100">Numbers to 100</li><li data-en="8 topic strands" data-ms="8 bidang topik">8 topic strands</li><li data-en="Standard references" data-ms="Rujukan standard">Standard references</li></ul>
+        </div>
+      </div>
+    </div>
+    <p class="note rv" data-en="Independently written to the published Malaysian curriculum. Not endorsed by, affiliated with, or produced with the Ministry of Education; nothing in the app is an official PBD performance level."
+       data-ms="Ditulis secara bebas berdasarkan kurikulum Malaysia yang diterbitkan. Tidak disahkan oleh, bergabung dengan, atau dihasilkan bersama Kementerian Pendidikan; tiada apa-apa dalam apl ini merupakan tahap penguasaan PBD rasmi.">Independently written to the published Malaysian curriculum. Not endorsed by, affiliated with, or produced with the Ministry of Education; nothing in the app is an official PBD performance level.</p>
+  </div>
+</section>
+
+<!-- ══ PARENTS ══ -->
+<section class="sec sec--parents" id="parents">
+  <div class="wrap parents">
+    <div class="parents__copy rv">
+      <p class="kicker" data-en="Behind the PIN" data-ms="Di sebalik PIN">Behind the PIN</p>
+      <h2 data-en="The parent area is the honest part" data-ms="Ruang ibu bapa ialah bahagian yang jujur">The parent area is the honest part</h2>
+      <p class="sub" data-en="Anything that costs money or leaves the app sits behind a four-digit PIN a child cannot guess their way past. Inside it, you get the plain truth about how the week actually went."
+         data-ms="Apa-apa yang melibatkan wang atau keluar dari apl berada di belakang PIN empat digit yang anak tidak boleh teka. Di dalamnya, anda dapat gambaran jujur tentang minggu yang berlalu.">Anything that costs money or leaves the app sits behind a four-digit PIN a child cannot guess their way past. Inside it, you get the plain truth about how the week actually went.</p>
+      <ul class="plist">
+        <li><b data-en="Screen-time lock" data-ms="Kunci masa skrin">Screen-time lock</b><span data-en="Set how long a sitting may last and when the app locks itself for the day." data-ms="Tetapkan panjang satu sesi dan bila apl mengunci dirinya untuk hari itu.">Set how long a sitting may last and when the app locks itself for the day.</span></li>
+        <li><b data-en="Progress you can read" data-ms="Kemajuan yang boleh dibaca">Progress you can read</b><span data-en="Which ideas landed, which were abandoned halfway, and what to try at the kitchen table tonight." data-ms="Idea mana yang berjaya, mana yang ditinggalkan separuh jalan, dan apa yang boleh dicuba di meja makan malam ini.">Which ideas landed, which were abandoned halfway, and what to try at the kitchen table tonight.</span></li>
+        <li><b data-en="Measured on the device only" data-ms="Diukur pada peranti sahaja">Measured on the device only</b><span data-en="Every number is computed and stored on your phone. Nothing is transmitted. You can delete all of it in one tap." data-ms="Setiap nombor dikira dan disimpan dalam telefon anda. Tiada yang dihantar keluar. Anda boleh memadam semuanya dengan satu ketikan.">Every number is computed and stored on your phone. Nothing is transmitted. You can delete all of it in one tap.</span></li>
+        <li><b data-en="A complaint that goes somewhere" data-ms="Aduan yang benar-benar sampai">A complaint that goes somewhere</b><span data-en="Report a problem from inside the app; it opens your own mail app, keeps a bilingual log of the status, and never attaches your child's work." data-ms="Laporkan masalah dari dalam apl; ia membuka apl mel anda sendiri, menyimpan log status dwibahasa, dan tidak sekali-kali melampirkan kerja anak anda.">Report a problem from inside the app; it opens your own mail app, keeps a bilingual log of the status, and never attaches your child's work.</span></li>
+      </ul>
+    </div>
+    <aside class="privacy rv">
+      <h3 data-en="What we never collect" data-ms="Apa yang kami tidak pernah kumpul">What we never collect</h3>
+      <ul class="nots">
+        <li data-en="Your child's email" data-ms="E-mel anak anda">Your child's email</li>
+        <li data-en="Exact date of birth" data-ms="Tarikh lahir tepat">Exact date of birth</li>
+        <li data-en="School or location" data-ms="Sekolah atau lokasi">School or location</li>
+        <li data-en="Photos, voice or contacts" data-ms="Gambar, suara atau kenalan">Photos, voice or contacts</li>
+        <li data-en="Advertising ID" data-ms="ID pengiklanan">Advertising ID</li>
+        <li data-en="Social identity" data-ms="Identiti sosial">Social identity</li>
+      </ul>
+      <p class="privacy__foot" data-en="There is no account, no sign-in and no server. The app has no analytics SDK in it at all." data-ms="Tiada akaun, tiada log masuk dan tiada pelayan. Apl ini langsung tidak mempunyai SDK analitik.">There is no account, no sign-in and no server. The app has no analytics SDK in it at all.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ══ PLANS ══ -->
+<section class="sec sec--plans" id="plans">
+  <div class="wrap">
+    <header class="sechead sechead--light rv">
+      <p class="kicker" data-en="Plans" data-ms="Pelan">Plans</p>
+      <h2 data-en="Free is a real plan, not a trailer" data-ms="Percuma ialah pelan sebenar, bukan cuplikan">Free is a real plan, not a trailer</h2>
+    </header>
+    <div class="plans">
+      <article class="plan rv">
+        <h3 data-en="Free" data-ms="Percuma">Free</h3>
+        <p class="plan__price"><span data-en="RM0" data-ms="RM0">RM0</span><i data-en="forever" data-ms="selamanya">forever</i></p>
+        <ul>
+          <li data-en="All nine worlds open" data-ms="Kesembilan-sembilan dunia terbuka">All nine worlds open</li>
+          <li data-en="Study, Exercise and Game in every free unit" data-ms="Belajar, Latihan dan Permainan dalam setiap unit percuma">Study, Exercise and Game in every free unit</li>
+          <li data-en="Full parent area, PIN and screen-time lock" data-ms="Ruang ibu bapa penuh, PIN dan kunci masa skrin">Full parent area, PIN and screen-time lock</li>
+          <li data-en="Both languages, offline" data-ms="Kedua-dua bahasa, luar talian">Both languages, offline</li>
+          <li data-en="One sitting a day per age path" data-ms="Satu sesi sehari bagi setiap laluan umur">One sitting a day per age path</li>
+        </ul>
+        <a class="btn btn--ghost btn--wide" href="#get" data-en="Start free" data-ms="Mula percuma">Start free</a>
+      </article>
+      <article class="plan plan--pro rv">
+        <span class="plan__flag" data-en="Supports the app" data-ms="Menyokong apl ini">Supports the app</span>
+        <h3 data-en="Premium" data-ms="Premium">Premium</h3>
+        <p class="plan__price"><span data-en="Monthly" data-ms="Bulanan">Monthly</span><i data-en="via Google Play" data-ms="melalui Google Play">via Google Play</i></p>
+        <ul>
+          <li data-en="Every unit in every world, all four age paths" data-ms="Setiap unit dalam setiap dunia, keempat-empat laluan umur">Every unit in every world, all four age paths</li>
+          <li data-en="Unlimited sittings" data-ms="Sesi tanpa had">Unlimited sittings</li>
+          <li data-en="The full sticker book and world challenges" data-ms="Buku pelekat penuh dan cabaran dunia">The full sticker book and world challenges</li>
+          <li data-en="Everything in Free" data-ms="Semua dalam pelan Percuma">Everything in Free</li>
+        </ul>
+        <a class="btn btn--wide" href="#get" data-en="See it in the app" data-ms="Lihat dalam apl">See it in the app</a>
+        <p class="plan__fine" data-en="Bought and cancelled entirely in Google Play — we never see your card. Ending a subscription removes premium units and never deletes your child's progress."
+           data-ms="Dibeli dan dibatalkan sepenuhnya dalam Google Play — kami tidak pernah melihat kad anda. Menamatkan langganan menghapuskan unit premium dan tidak sekali-kali memadam kemajuan anak anda.">Bought and cancelled entirely in Google Play — we never see your card. Ending a subscription removes premium units and never deletes your child's progress.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section class="sec sec--faq" id="faq">
+  <div class="wrap faq">
+    <header class="sechead sechead--left rv">
+      <p class="kicker" data-en="Questions" data-ms="Soalan">Questions</p>
+      <h2 data-en="Asked by real parents" data-ms="Ditanya oleh ibu bapa sebenar">Asked by real parents</h2>
+    </header>
+    <div class="faq__list rv">
+      <details open>
+        <summary data-en="Does it work without internet?" data-ms="Adakah ia berfungsi tanpa internet?">Does it work without internet?</summary>
+        <p data-en="Yes — all of it. The curriculum ships inside the app, so a long car ride, a kampung with one bar of signal and a plane all work the same. The only thing that needs a connection is buying or restoring a subscription, which Google Play handles."
+           data-ms="Ya — semuanya. Kurikulum dibundel dalam apl, jadi perjalanan jauh, kampung dengan satu bar isyarat, atau kapal terbang semuanya sama sahaja. Yang memerlukan sambungan hanyalah pembelian atau pemulihan langganan, yang dikendalikan Google Play.">Yes — all of it.</p>
+      </details>
+      <details>
+        <summary data-en="Can my child switch language halfway through?" data-ms="Bolehkah anak saya tukar bahasa di pertengahan?">Can my child switch language halfway through?</summary>
+        <p data-en="Yes, and nothing is lost. Switching between English and Bahasa Melayu keeps the current activity, the progress in it and the difficulty exactly where they were. Content missing one language fails our build — it never falls back silently to English."
+           data-ms="Ya, dan tiada apa yang hilang. Bertukar antara Bahasa Melayu dan Inggeris mengekalkan aktiviti semasa, kemajuan di dalamnya dan tahap kesukaran seperti sedia ada. Kandungan yang hilang satu bahasa akan menggagalkan binaan kami — ia tidak pernah kembali kepada Inggeris secara senyap.">Yes, and nothing is lost.</p>
+      </details>
+      <details>
+        <summary data-en="Are there ads or in-game purchases a child could tap?" data-ms="Adakah iklan atau pembelian dalam apl yang boleh diketik anak?">Are there ads or in-game purchases a child could tap?</summary>
+        <p data-en="No ads at all, and no purchase surface in the child's half of the app. Every price, every external link and every store page sits behind the parent PIN gate."
+           data-ms="Langsung tiada iklan, dan tiada permukaan pembelian di bahagian anak. Setiap harga, setiap pautan luar dan setiap halaman gedung berada di belakang gerbang PIN ibu bapa.">No ads at all.</p>
+      </details>
+      <details>
+        <summary data-en="Which Android phones does it run on?" data-ms="Telefon Android yang mana ia berjalan?">Which Android phones does it run on?</summary>
+        <p data-en="Phones and tablets on recent Android versions, including devices using the newer 16 KB memory page size. It is built to stay light on older, cheaper hardware — the sort a family actually hands to a five-year-old."
+           data-ms="Telefon dan tablet pada versi Android terkini, termasuk peranti yang menggunakan saiz halaman memori 16 KB yang lebih baharu. Ia dibina supaya ringan pada perkakasan lama dan murah — jenis yang benar-benar diberikan keluarga kepada anak lima tahun.">Phones and tablets on recent Android versions.</p>
+      </details>
+      <details>
+        <summary data-en="Is this an official school product?" data-ms="Adakah ini produk sekolah rasmi?">Is this an official school product?</summary>
+        <p data-en="No. It is written independently against the published Malaysian curriculum and is not endorsed by or affiliated with the Ministry of Education. We do not reproduce textbook artwork or passages, and we never present the app's records as an official PBD performance level."
+           data-ms="Tidak. Ia ditulis secara bebas berdasarkan kurikulum Malaysia yang diterbitkan dan tidak disahkan oleh atau bergabung dengan Kementerian Pendidikan. Kami tidak menyalin ilustrasi atau petikan buku teks, dan kami tidak pernah membentangkan rekod apl sebagai tahap penguasaan PBD rasmi.">No.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GET ══ -->
+<section class="sec sec--get" id="get">
+  <div class="wrap get">
+    <div class="get__glow" aria-hidden="true"></div>
+    <h2 class="rv" data-en="Hand them the phone. Take back the maths." data-ms="Berikan telefon itu. Rebut kembali matematiknya.">Hand them the phone. Take back the maths.</h2>
+    <p class="rv" data-en="Version 1.0 is in release preparation for Google Play. Leave an email and we will tell you once — on launch day — and never again."
+       data-ms="Versi 1.0 sedang disiapkan untuk keluaran di Google Play. Tinggalkan e-mel dan kami akan memberitahu sekali sahaja — pada hari pelancaran — dan tidak lagi selepas itu.">Version 1.0 is in release preparation for Google Play.</p>
+    <form class="signup rv" novalidate>
+      <label class="sr" for="email" data-en="Your email" data-ms="E-mel anda">Your email</label>
+      <input id="email" type="email" inputmode="email" placeholder="ibu@contoh.com" autocomplete="email">
+      <button class="btn" type="submit" data-en="Tell me at launch" data-ms="Beritahu saya nanti">Tell me at launch</button>
+      <p class="signup__msg" role="status"></p>
+    </form>
+    <p class="get__fine rv" data-en="A parent's email, used once, for this. Never sold, never used for advertising." data-ms="E-mel ibu bapa, digunakan sekali, untuk tujuan ini. Tidak dijual, tidak digunakan untuk pengiklanan.">A parent's email, used once, for this.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <span class="brand__mark brand__mark--sm" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#m-wau"></use></svg></span>
+      <p class="foot__line" data-en="Interactive Maths 4–7 — a small, stubbornly offline maths app made in Malaysia, in two languages, for the years before maths gets frightening."
+         data-ms="Matematik Interaktif 4–7 — apl matematik kecil yang berdegil luar talian, dibuat di Malaysia, dalam dua bahasa, untuk tahun-tahun sebelum matematik jadi menakutkan.">Interactive Maths 4–7</p>
+      <p class="foot__made"><span data-en="Made in" data-ms="Dibuat di">Made in</span> <b>Kuala Lumpur</b> 🇲🇾</p>
+    </div>
+    <nav class="foot__cols" aria-label="Footer">
+      <div>
+        <h4 data-en="App" data-ms="Apl">App</h4>
+        <a href="#worlds" data-en="The nine worlds" data-ms="Sembilan dunia">The nine worlds</a>
+        <a href="#ages" data-en="Age paths 4–7" data-ms="Laluan umur 4–7">Age paths 4–7</a>
+        <a href="#plans" data-en="Free &amp; Premium" data-ms="Percuma &amp; Premium">Free &amp; Premium</a>
+        <a href="#get" data-en="Release notes" data-ms="Nota keluaran">Release notes</a>
+      </div>
+      <div>
+        <h4 data-en="Parents" data-ms="Ibu bapa">Parents</h4>
+        <a href="#parents" data-en="Privacy promise" data-ms="Janji privasi">Privacy promise</a>
+        <a href="#parents" data-en="Screen-time lock" data-ms="Kunci masa skrin">Screen-time lock</a>
+        <a href="#faq" data-en="FAQ" data-ms="Soalan lazim">FAQ</a>
+        <a href="mailto:hello@interactivemaths47.my" data-en="Report a problem" data-ms="Laporkan masalah">Report a problem</a>
+      </div>
+      <div>
+        <h4 data-en="Legal" data-ms="Undang-undang">Legal</h4>
+        <a href="#" data-en="Privacy policy" data-ms="Dasar privasi">Privacy policy</a>
+        <a href="#" data-en="Terms of use" data-ms="Terma penggunaan">Terms of use</a>
+        <a href="#" data-en="Children's data" data-ms="Data kanak-kanak">Children's data</a>
+        <a href="#" data-en="Curriculum sources" data-ms="Sumber kurikulum">Curriculum sources</a>
+      </div>
+      <div>
+        <h4 data-en="Follow" data-ms="Ikuti">Follow</h4>
+        <div class="social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v10.6a3.2 3.2 0 11-2.6-3.1v2.6a1 1 0 100 1.9 1.1 1.1 0 001-1.1V3zM15.6 3c.4 2.2 1.9 3.6 4.2 3.8v2.5c-1.7-.1-3.1-.7-4.2-1.7z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.5 9.4l4.4 2.6-4.4 2.6z" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5H16.6V4.2A21 21 0 0014.2 4C11.8 4 10.2 5.5 10.2 8.2v2.2H7.6v3h2.6V21z" fill="currentColor"/></svg></a>
+        </div>
+        <p class="foot__handle">@matematik47</p>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap foot__base">
+    <p>© 2026 Interactive Maths 4–7. <span data-en="All rights reserved." data-ms="Hak cipta terpelihara.">All rights reserved.</span></p>
+    <p class="foot__dis" data-en="Independent of the Malaysian Ministry of Education. Google Play and the Google Play logo are trademarks of Google LLC."
+       data-ms="Bebas daripada Kementerian Pendidikan Malaysia. Google Play dan logo Google Play ialah tanda dagangan Google LLC.">Independent of the Malaysian Ministry of Education.</p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
